@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouse Spotlight Effect</title>
+
+<style>
+body{
+  margin:0;
+  height:200vh;
+  background:#111;
+  color:white;
+  font-family:Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+.content{
+  padding:100px 40px;
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  font-size:18px;
+}
+
+h1{
+  font-size:40px;
+  margin-bottom:30px;
+}
+
+/* Spotlight Overlay */
+.spotlight{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(
+    circle 150px at 50% 50%,
+    rgba(255,255,255,0.15) 0%,
+    rgba(0,0,0,0.85) 60%,
+    rgba(0,0,0,0.95) 100%
+  );
+  transition:background 0.05s linear;
+}
+</style>
+</head>
+<body>
+
+<div class="content">
+  <h1>Mouse Spotlight Torch </h1>
+
+  <p>
+    In a world full of noise, distractions, and endless scrolling, clarity often feels rare.
+    Just like this spotlight, our focus determines what we truly see. Wherever you move your
+    attention, that place becomes brighter, clearer, and more meaningful.
+  </p>
+
+  <p>
+    Life works the same way. What you choose to focus on grows stronger.
+    If you focus on problems, they expand. If you focus on growth, possibilities expand.
+    The darkness isn’t meant to stop you — it’s there to remind you how powerful
+    your light can be.
+  </p>
+
+  <p style="margin-top:800px;">
+    Keep moving forward. Keep searching. And remember —
+    even a small light can guide you through the deepest darkness.
+  </p>
+</div>
+
+<div class="spotlight"></div>
+
+<script>
+const spotlight = document.querySelector(".spotlight");
+
+document.addEventListener("mousemove", e => {
+  const x = e.clientX;
+  const y = e.clientY;
+
+  spotlight.style.background = `
+    radial-gradient(
+      circle 150px at ${x}px ${y}px,
+      rgba(255,255,255,0.15) 0%,
+      rgba(0,0,0,0.85) 60%,
+      rgba(0,0,0,0.95) 100%
+    )
+  `;
+});
+</script>
+
+</body>
+</html>
